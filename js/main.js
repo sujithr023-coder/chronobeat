@@ -1,0 +1,12 @@
+import {Renderer} from "./renderer.js";
+import {Game} from "./game.js";
+import {Input} from "./input.js";
+import {AudioFX} from "./audio.js";
+import {levelData} from "./levels.js";
+const canvas=document.querySelector("#game"),renderer=new Renderer(canvas),audio=new AudioFX(),game=new Game(audio);
+new Input(canvas,h=>game.action(h,performance.now()),k=>game.tilt(k),()=>game.restart());
+document.querySelector("#restartBtn").onclick=()=>game.restart();
+document.querySelector("#soundBtn").onclick=e=>{const on=audio.toggle();e.currentTarget.textContent=`Sound: ${on?"On":"Off"}`};
+window.addEventListener("keydown",e=>{if(e.key==="Enter"){if(game.s.screen==="title")game.start();else if(game.s.screen==="win"&&game.s.level===0){game.s.level=1;game.s.screen="play";game.s.start=performance.now();game.s.score=0;game.s.damage=0;game.s.relays=[0,0,0];game.s.feedback="THE VAULT IS LIVE"}}});
+canvas.addEventListener("pointerdown",()=>{if(game.s.screen==="title")game.start();else if(game.s.screen==="win"&&game.s.level===0){game.s.level=1;game.s.screen="play";game.s.start=performance.now();game.s.score=0;game.s.damage=0;game.s.relays=[0,0,0]}});
+let prev=performance.now();function loop(now){const dt=Math.min(.05,(now-prev)/1000);prev=now;game.update(dt,now);renderer.draw(game.s,levelData(game.s.level),now);requestAnimationFrame(loop)}requestAnimationFrame(loop);

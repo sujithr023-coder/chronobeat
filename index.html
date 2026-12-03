@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chronobeat: Crystal Relay</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><p class="eyebrow">A SPLIT-DRIVEN ADVENTURE</p><h1>CHRONOBEAT</h1><p class="subtitle">Crystal Relay • Percussion Amphitheaters</p></div>
+      <div class="top-actions"><button id="soundBtn" class="quiet">Sound: On</button><button id="restartBtn" class="quiet">Restart</button></div>
+    </header>
+    <section class="game-wrap">
+      <canvas id="game" width="960" height="600" aria-label="Chronobeat playable game"></canvas>
+      <div class="mobile-controls">
+        <button data-key="a">LEFT HAND</button><button data-key="l">RIGHT HAND</button>
+        <button data-key="arrowleft">TILT ◀</button><button data-key="arrowright">TILT ▶</button>
+      </div>
+    </section>
+    <section class="help">
+      <div><b>LEVEL 1</b><span>Tap A / Left-click for the left relay. Tap L / Right-click for the right relay. Hit the pulse window.</span></div>
+      <div><b>LEVEL 2</b><span>Keep the crystal centered with ← / → (or A / D). Activate relays on the beat; avoid the red dampener pulses.</span></div>
+    </section>
+    <footer>Two stages • Keyboard + mouse + touch • Press R to restart</footer>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
